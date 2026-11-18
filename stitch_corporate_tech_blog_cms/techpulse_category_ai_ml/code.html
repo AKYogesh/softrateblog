@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Newsreader:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"secondary-container":"#86f2e4","outline":"#727784","error":"#ba1a1a","on-tertiary":"#ffffff","inverse-surface":"#233144","status-success":"#189848","primary-fixed":"#d7e2ff","border-crisp":"#E2E8F0","on-surface-variant":"#424752","surface-bright":"#f8f9ff","secondary-fixed":"#89f5e7","outline-variant":"#c2c6d4","on-primary":"#ffffff","cms-surface-subtle":"#F8FAFC","error-container":"#ffdad6","background":"#f8f9ff","on-primary-container":"#c8d9ff","surface-container-low":"#eff4ff","on-secondary-fixed":"#00201d","on-secondary-container":"#006f66","tertiary":"#2f2ebe","surface-variant":"#d5e3fc","on-secondary":"#ffffff","secondary-fixed-dim":"#6bd8cb","surface-tint":"#0b5cba","tertiary-container":"#494bd6","on-tertiary-fixed":"#07006c","on-surface":"#0d1c2e","on-secondary-fixed-variant":"#005049","on-primary-fixed":"#001b3f","primary-container":"#0b5cba","editorial-navy":"#0F172A","inverse-on-surface":"#eaf1ff","status-danger":"#E42528","primary-fixed-dim":"#abc7ff","inverse-primary":"#abc7ff","primary":"#004590","surface-dim":"#ccdbf3","surface-container-lowest":"#ffffff","on-error-container":"#93000a","on-error":"#ffffff","tertiary-fixed-dim":"#c0c1ff","surface":"#f8f9ff","surface-container-high":"#dce9ff","secondary":"#006a61","on-tertiary-fixed-variant":"#2f2ebe","surface-container-highest":"#d5e3fc","on-primary-fixed-variant":"#004590","on-tertiary-container":"#d6d5ff","on-background":"#0d1c2e","surface-container":"#e6eeff","tertiary-fixed":"#e1e0ff"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{"margin-mobile":"1rem",margin:"2rem","space-xs":"0.25rem","space-sm":"0.5rem","gutter-mobile":"1rem","space-lg":"1.5rem",gutter:"1.5rem","space-md":"1rem","space-xl":"2.5rem"},fontFamily:{"headline-md":["Inter"],"code-inline":["monospace"],"headline-lg":["Newsreader"],"label-sm":["Inter"],"display-hero-mobile":["Newsreader"],"body-editorial":["Inter"],"headline-sm":["Inter"],"body-ui":["Inter"],"display-hero":["Newsreader"],"label-md":["Inter"],"body-editorial-lead":["Newsreader"],"body-ui-medium":["Inter"],"headline-lg-mobile":["Newsreader"]},fontSize:{"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"code-inline":["13px",{lineHeight:"18px",fontWeight:"400"}],"headline-lg":["36px",{lineHeight:"44px",letterSpacing:"-0.015em",fontWeight:"600"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.05em",fontWeight:"600"}],"display-hero-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.01em",fontWeight:"600"}],"body-editorial":["16px",{lineHeight:"28px",fontWeight:"400"}],"headline-sm":["18px",{lineHeight:"26px",fontWeight:"600"}],"body-ui":["14px",{lineHeight:"20px",fontWeight:"400"}],"display-hero":["48px",{lineHeight:"56px",letterSpacing:"-0.02em",fontWeight:"600"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.04em",fontWeight:"600"}],"body-editorial-lead":["20px",{lineHeight:"32px",fontWeight:"400"}],"body-ui-medium":["14px",{lineHeight:"20px",fontWeight:"500"}],"headline-lg-mobile":["26px",{lineHeight:"34px",fontWeight:"600"}]}}}};</script></head><body class="bg-surface font-body-ui text-body-ui text-on-surface antialiased"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(15,23,42,0.05)]"><div class="h-16 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-6"><div class="flex items-center gap-3 shrink-0"><img alt="TechPulse Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB22PKhgOBB6-96ft4kz1811DfJV770vm4T88yD-YtHkeZkrFlFOkRAIkRimCOvSkSZt7pHP6gcNUXaut3YA7Vu5UVc3a-i7LSEnjSfUY1b11R-zi0KHXQcI6jwn3SLpvZh0XeSs1Pjv4Nh0lLc9Ebz69r54I-yE62YpKV0XZO97LBIjJWrHP4RtN1hRKF1PCR-QbWF_MhLfh5nUSnVgWlfsVqMsdL2kdSI8_JSG4Q"/><span class="font-headline-sm text-headline-sm text-editorial-navy tracking-tight">TechPulse</span></div><nav class="hidden xl:flex items-center gap-8" data-active-classes="text-primary font-body-ui-medium"><a class="font-body-ui text-body-ui text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#">Home</a><a class="font-body-ui text-body-ui text-on-surface-variant hover:text-on-surface transition-colors" data-path="blogs" href="#">Blogs</a><a aria-current="page" class="transition-colors text-primary font-body-ui-medium" data-path="categories" href="#">Categories</a><a class="font-body-ui text-body-ui text-on-surface-variant hover:text-on-surface transition-colors" data-path="industry-insights" href="#">Industry Insights</a><a class="font-body-ui text-body-ui text-on-surface-variant hover:text-on-surface transition-colors" data-path="about-us" href="#">About Us</a></nav><div class="flex items-center gap-4 shrink-0"><div class="relative hidden sm:block w-48 lg:w-60"><span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-outline text-lg pointer-events-none">search</span><input class="w-full bg-surface-container-low pl-9 pr-3 py-1.5 rounded-lg text-body-ui font-body-ui text-on-surface placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search publications..." type="text"/></div><a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary hover:text-on-surface font-label-md text-label-md transition-colors" data-path="cms-dashboard" href="#"><span class="material-symbols-outlined text-base">tune</span><span>Admin CMS</span></a><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5kJOOywsCEAfNASX2Y64jL-LvptSxw9nZfXB2ct1N84Whtyh5jgbe-Q-RsHkJb5wGZCTb6b5J5Mmf_cfXdfOPtWNS0bJeMHjP-aE6_ddTJIOHwO07mtKFE6lliozhdGalR-7PPy_ympfeFlNELTi_QmGzHVLBPqeX7pbbn_gvGJBKqpAUgBEgqw74b05pkfDbHNzkE6WaYX758V-eYcxUd8R7MHFZvg0_3MZnkgw"/></div></div></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Subtle Ambient Glow -->
+<div class="relative w-full max-w-7xl mx-auto px-6 lg:px-12 py-8 overflow-hidden">
+<div class="absolute -top-20 -right-20 w-96 h-96 bg-secondary-fixed/30 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute top-40 left-1/3 w-80 h-80 bg-surface-variant/40 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<!-- 1. Breadcrumb Navigation -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant mb-8">
+<a class="hover:text-primary transition-colors flex items-center gap-1" data-path="home" href="#">
+<span class="material-symbols-outlined text-sm">home</span>
+<span>Home</span>
+</a>
+<span class="material-symbols-outlined text-xs text-outline">chevron_right</span>
+<a class="hover:text-primary transition-colors" data-path="categories" href="#">Categories</a>
+<span class="material-symbols-outlined text-xs text-outline">chevron_right</span>
+<span class="text-on-surface font-body-ui-medium">Artificial Intelligence & Machine Learning</span>
+</nav>
+<!-- 2. Category Hero Section -->
+<header class="mb-12">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 bg-surface-container-lowest p-8 lg:p-12 rounded-xl shadow-sm relative overflow-hidden">
+<div class="max-w-3xl space-y-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm tracking-wider uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+            Technical Domain Dossier
+          </div>
+<h1 class="font-display-hero text-display-hero text-editorial-navy tracking-tight">
+            Artificial Intelligence & Machine Learning
+          </h1>
+<p class="font-body-editorial-lead text-body-editorial-lead text-on-surface-variant max-w-2xl">
+            In-depth field analysis of frontier foundation models, high-throughput training topologies, distributed MLOps orchestration, and production inference architectures at enterprise scale.
+          </p>
+<div class="flex flex-wrap items-center gap-6 pt-3 text-on-surface-variant font-label-md text-label-md">
+<div class="flex items-center gap-1.5 bg-surface-container-low px-3 py-1.5 rounded-lg">
+<span class="material-symbols-outlined text-base text-primary">auto_stories</span>
+<span class="text-on-surface font-body-ui-medium">34 Articles Cataloged</span>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container-low px-3 py-1.5 rounded-lg">
+<span class="material-symbols-outlined text-base text-secondary">update</span>
+<span>Updated 3 hours ago</span>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container-low px-3 py-1.5 rounded-lg">
+<span class="material-symbols-outlined text-base text-tertiary">verified_user</span>
+<span>Peer-Reviewed Engineering</span>
+</div>
+</div>
+</div>
+<!-- Curated Category Actions -->
+<div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-high hover:bg-surface-variant text-editorial-navy font-label-md text-label-md transition-colors shadow-sm" id="rss-button">
+<span class="material-symbols-outlined text-lg text-primary">rss_feed</span>
+<span>Subscribe via Feed (RSS)</span>
+</button>
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary hover:bg-editorial-navy text-on-primary font-label-md text-label-md transition-colors shadow-sm" id="alert-button">
+<span class="material-symbols-outlined text-lg">notifications_active</span>
+<span>Follow AI Briefings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- 3. Subtopic Filters -->
+<section class="mb-12">
+<div class="flex items-center justify-between gap-4 mb-4">
+<span class="font-label-md text-label-md uppercase tracking-wider text-outline">Filter by Subtopic</span>
+<span class="font-code-inline text-code-inline text-on-surface-variant">Showing all verified analyses</span>
+</div>
+<div class="flex flex-wrap items-center gap-2.5" id="subtopic-filter-container">
+<button class="subtopic-pill px-4 py-2 rounded-lg bg-editorial-navy text-on-primary font-label-md text-label-md shadow-sm transition-all" data-filter="all">
+          All Topics (34)
+        </button>
+<button class="subtopic-pill px-4 py-2 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-md text-label-md shadow-sm transition-all" data-filter="llms">
+          Large Language Models (12)
+        </button>
+<button class="subtopic-pill px-4 py-2 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-md text-label-md shadow-sm transition-all" data-filter="computer-vision">
+          Computer Vision (6)
+        </button>
+<button class="subtopic-pill px-4 py-2 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-md text-label-md shadow-sm transition-all" data-filter="autonomous-agents">
+          Autonomous Agents (7)
+        </button>
+<button class="subtopic-pill px-4 py-2 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-md text-label-md shadow-sm transition-all" data-filter="ai-ethics">
+          AI Ethics & Governance (4)
+        </button>
+<button class="subtopic-pill px-4 py-2 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-md text-label-md shadow-sm transition-all" data-filter="mlops">
+          Production MLOps (5)
+        </button>
+</div>
+</section>
+<!-- 4. Dual-Column Primary Layout: Left Lead Story + Right Vertical Feed -->
+<section class="mb-16">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left: Featured Lead Story (7 cols) -->
+<article class="lg:col-span-7 bg-surface-container-lowest rounded-xl shadow-md overflow-hidden group hover:shadow-xl transition-all duration-300 flex flex-col h-full">
+<div class="relative w-full aspect-video overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" data-alt="Futuristic high-performance AI supercomputer rack illuminated by cyan and deep blue LED fiber-optic pulses, abstract tensor vector networks glowing in the background, sleek architectural editorial photography, hyper-detailed data center ambiance, cool color grading." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBW3LTsB7ygTewZpnY11jLgNTwdI9B9J89qaOCSrvo8WgJEZtHwjgcOrnH7lwAIsoySAmXtnzptMazYCmajpu-8-N9FFmotIiIRE0nd0IO0rQfD6J1YahEJMsAO0Pm6P6-7xGaQK-yk6mvU0lXj5XJGffDer0zj6DuVIHpuaRhYSVxFFZ5yASiCob5GV600rV3YwdMoLz0JdTmYLhs1ntjDap3AgsKnImDxSVSmirM"/>
+<span class="absolute top-4 left-4 px-3 py-1 rounded bg-editorial-navy/90 text-on-primary font-label-sm text-label-sm tracking-wider uppercase backdrop-blur-md">
+              Lead Enterprise Investigation
+            </span>
+</div>
+<div class="p-8 flex flex-col justify-between flex-grow space-y-6">
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<span class="px-2.5 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">
+                  Autonomous Agents
+                </span>
+<span class="text-outline font-label-sm text-label-sm">•</span>
+<span class="font-code-inline text-code-inline text-on-surface-variant">SYS-ARC-2025-04</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-editorial-navy group-hover:text-primary transition-colors cursor-pointer leading-snug">
+                Architecting Low-Latency Reasoning Loops: Deterministic Tool-Use in Multi-Agent Constellations
+              </h2>
+<p class="font-body-editorial text-body-editorial text-on-surface-variant">
+                Modern enterprise autonomy demands sub-200ms latency across compound inference DAGs. We dissect the trade-offs between speculatively executed tool calls, unified state caches, and distributed consensus mechanisms when orchestrating hundreds of parallel domain agents.
+              </p>
+</div>
+<!-- Author & Meta -->
+<div class="pt-6 bg-cms-surface-subtle -mx-8 -mb-8 px-8 py-5 flex items-center justify-between mt-auto">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover shadow-sm" data-alt="Editorial headshot of a seasoned enterprise software architect with glasses, soft rim lighting, minimal dark slate background, warm corporate photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZEIlB8ffnySkqbFQ0l1pGInSkBly8yNLS99AurNODMRsEOc6yUxVZ64Q2RjRoCI8d34YIDurrV-3FpChh-0kdwRwmzP8glz2n3tUIJQcye3iyD79VEuk9mbY4J0xW0jHtBfhy-2ZmSB6vZUPqvphXmF28DfHLVj4uK9nui39vWOSxX0iN46mer1vJGrHkXPm8Mu-FTUdVrjfm2ekMQgV174ffDXPssiTpTCdSci8"/>
+<div>
+<h4 class="font-body-ui-medium text-body-ui-medium text-on-surface">Dr. Elena Rostova</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">VP Distributed Intelligence • Synthetix Systems</p>
+</div>
+</div>
+<div class="text-right">
+<div class="font-label-md text-label-md text-on-surface">14 min read</div>
+<div class="font-label-sm text-label-sm text-outline">Oct 18, 2025</div>
+</div>
+</div>
+</div>
+</article>
+<!-- Right: Vertical Secondary Stories List (5 cols) -->
+<div class="lg:col-span-5 flex flex-col gap-4">
+<div class="flex items-center justify-between pb-2">
+<h3 class="font-headline-sm text-headline-sm text-editorial-navy">Deep-Dive Briefings</h3>
+<span class="font-label-sm text-label-sm text-primary cursor-pointer hover:underline">View Index</span>
+</div>
+<!-- Secondary Story 1 -->
+<article class="p-5 rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all group flex gap-4 items-start">
+<div class="w-24 h-24 shrink-0 rounded-lg overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" data-alt="Close up architectural macro shot of silicon microchip with microscopic quantum circuit traces reflecting cyan and deep blue iridescent light, clean editorial macro tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJY2yoOCjSe2SDDQyVaphe18FNK1OAMtdTB2PGOxIv-1aGQwbtp7fasnuNOE8VKomjOAT2NxMACzfiH1KzOz7BmbHYAsZLEVcUwPvUk_rD_SSDdRRaXLHXPqTc5KdukAuwHB7b92c28Q_XBxaP3hROtLhOdeCjhHXSkxrDIalc3nPb1bL0MSB8tB3SszgApKOMMDzlUT3hjJqGw1i1V1YR5Osb4BtMkMWVYpfP2Yc"/>
+</div>
+<div class="space-y-1.5 flex-grow min-w-0">
+<div class="flex items-center gap-2">
+<span class="text-secondary font-label-sm text-label-sm uppercase tracking-wide">LLMs</span>
+<span class="text-outline text-xs">•</span>
+<span class="font-label-sm text-label-sm text-outline">8 min read</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-editorial-navy group-hover:text-primary transition-colors line-clamp-2 cursor-pointer">
+                Memory Compression Schemes for 1M+ Token KV-Caches: FlashAttention-4 Benchmarked
+              </h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">
+                By Marcus Chen • Staff Infrastructure Lead
+              </p>
+</div>
+</article>
+<!-- Secondary Story 2 -->
+<article class="p-5 rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all group flex gap-4 items-start">
+<div class="w-24 h-24 shrink-0 rounded-lg overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" data-alt="Real-time multi-spectral computer vision overlay detecting robotics telemetry and industrial machinery paths with neon bounding vectors and depth heatmaps, hyper-clean technical documentation style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDabPN0mLtXFkM6zTHOKtwc4vHaeE2SvS5aQv6eImlPU_YWREjT3xjB-8CVh8haYofi--0lNmWXppYoD-tMBt1O4wr8yNFrKpyhMXAlpK6uJkGDisgbcOMvb81PTC-d71NIj99iKXrBz3q0vID-6MKiBokPQI8Ueib-L9uD3S0GfcyZ2cNYdxHulIwca_8LFBk81TTs1t-3z3bmPGKqWLA6lzbedVcc6DnuL2ghUSo"/>
+</div>
+<div class="space-y-1.5 flex-grow min-w-0">
+<div class="flex items-center gap-2">
+<span class="text-secondary font-label-sm text-label-sm uppercase tracking-wide">Computer Vision</span>
+<span class="text-outline text-xs">•</span>
+<span class="font-label-sm text-label-sm text-outline">11 min read</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-editorial-navy group-hover:text-primary transition-colors line-clamp-2 cursor-pointer">
+                Zero-Shot Spatial Mapping in Autonomous Factory Floors via Spatial Transformers
+              </h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">
+                By Sarah Sterling • Robotics Research Director
+              </p>
+</div>
+</article>
+<!-- Secondary Story 3 -->
+<article class="p-5 rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all group flex gap-4 items-start">
+<div class="w-24 h-24 shrink-0 rounded-lg overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" data-alt="Abstract cluster telemetry dashboard monitoring machine learning drift, statistical distribution curves, and model loss graphs rendered on sleek high-resolution enterprise UI screens." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG7unOAuwgUgS1hpAFRStEZlH9KPElhP5J5C5fFKX67D0YskxTErENwB_I5adpoL4x80PbRstGTLfzVhbFXrnqdw5giLA-567zxafqLZ2ym6lgdvieIA6mex0TAFbDRP82dyXNrTomRyIZ3nmVPRVgizhmhLTv3RvA2qeNBuEM6nDWMkL-AOCd3-9lBac7y2NSIzI1EHRc4WCau1fgO0xBUgWz2hlxL_jJ-KK2IzM"/>
+</div>
+<div class="space-y-1.5 flex-grow min-w-0">
+<div class="flex items-center gap-2">
+<span class="text-secondary font-label-sm text-label-sm uppercase tracking-wide">Production MLOps</span>
+<span class="text-outline text-xs">•</span>
+<span class="font-label-sm text-label-sm text-outline">9 min read</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-editorial-navy group-hover:text-primary transition-colors line-clamp-2 cursor-pointer">
+                Drift Mitigation in Continuous Pre-Training: Active Feedback Loops at Terabyte Scale
+              </h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">
+                By Tariq Vance • Data Systems Architect
+              </p>
+</div>
+</article>
+<!-- Secondary Story 4 -->
+<article class="p-5 rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all group flex gap-4 items-start">
+<div class="w-24 h-24 shrink-0 rounded-lg overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" data-alt="High level architecture flowchart rendered in clean blue-slate minimalism, depicting cryptographic audit trails and verifiable AI reasoning trees with clean monospace typography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPtmakD74Nd4oEkeOPyWqayAhzFYwhoruE-39TNfuNH5tw1o1PTR_nmxm-nk1GHRpUO0hBVRutHO68E2uPMyemKOzwy3bq8LDtIA_4qNJ8Z8Vxz8Uz-en2KZXCuDLJcHexIEhaoL3ovefZUBNv_hZof0BqgLj1SeWWzezHtWcANNdJhDX3MHyaj3NJkli-biKLjzCkKcLRXYqZKSib2aHAz_0ql18Om8tfq4yfqjU"/>
+</div>
+<div class="space-y-1.5 flex-grow min-w-0">
+<div class="flex items-center gap-2">
+<span class="text-secondary font-label-sm text-label-sm uppercase tracking-wide">AI Ethics</span>
+<span class="text-outline text-xs">•</span>
+<span class="font-label-sm text-label-sm text-outline">15 min read</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-editorial-navy group-hover:text-primary transition-colors line-clamp-2 cursor-pointer">
+                Verifiable Audit Trails for Regulated High-Stakes Algorithmic Underwriting
+              </h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">
+                By Alicia Thorne • Principal Regulatory Engineer
+              </p>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- Mid-Page Visual Highlight: Live Metric Benchmarks Bar -->
+<section class="mb-16 bg-editorial-navy text-on-primary rounded-xl p-8 shadow-lg relative overflow-hidden">
+<div class="absolute -right-10 -bottom-10 opacity-10">
+<span class="material-symbols-outlined text-[180px]">memory</span>
+</div>
+<div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+<div>
+<span class="text-secondary-fixed font-label-sm text-label-sm uppercase tracking-wider">Enterprise ML Benchmark Index</span>
+<h3 class="font-headline-md text-headline-md text-on-primary mt-1">Q4 State of Production Inference Latency</h3>
+<p class="font-body-ui text-body-ui text-outline-variant max-w-xl mt-1">Comparative latency, TTFT (Time To First Token), and cost per 1M completions aggregated across 12 tier-1 cloud providers.</p>
+</div>
+<div class="flex items-center gap-6 shrink-0 bg-inverse-surface/80 p-4 rounded-lg">
+<div class="text-center px-3">
+<span class="block font-headline-md text-headline-md text-secondary-fixed">18.4ms</span>
+<span class="font-label-sm text-label-sm text-outline-variant">Avg. TTFT</span>
+</div>
+<div class="w-px h-10 bg-outline/30"></div>
+<div class="text-center px-3">
+<span class="block font-headline-md text-headline-md text-primary-fixed">99.98%</span>
+<span class="font-label-sm text-label-sm text-outline-variant">SLA Adherence</span>
+</div>
+<div class="w-px h-10 bg-outline/30"></div>
+<div class="text-center px-3">
+<span class="block font-headline-md text-headline-md text-secondary-fixed">-42%</span>
+<span class="font-label-sm text-label-sm text-outline-variant">Quantized Cost</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Standard Article Grid for Categorized Archives -->
+<section class="mb-16">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
+<div>
+<h3 class="font-headline-md text-headline-md text-editorial-navy">Archive Catalog</h3>
+<p class="font-body-ui text-body-ui text-on-surface-variant">Curated technical papers, architecture audits, and post-mortems</p>
+</div>
+<!-- Archive Sort Controls -->
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-outline">Sort:</span>
+<select class="bg-surface-container-low px-3 py-1.5 rounded-lg text-body-ui font-body-ui text-on-surface focus:outline-none focus:ring-1 focus:ring-primary shadow-sm cursor-pointer">
+<option>Latest Published</option>
+<option>Highest Impact Factor</option>
+<option>Reading Duration</option>
+<option>Most Cited</option>
+</select>
+</div>
+</div>
+<!-- Responsive 3-Column Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="article-archive-grid">
+<!-- Card 1 -->
+<article class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col group overflow-hidden">
+<div class="relative aspect-video overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Digital twin representation of a pharmaceutical synthesis laboratory with generative molecule meshes hovering in holographic teal luminescence, high-tech research aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHj1Uxhrz5zdj_kaQl-Kayoypoqrm5efWBd6JOxvoWdQ27tE3Vc4H3Sygyw_uxaBa5M24kmHer7G2Wm7HfjPvaYLjbNzw5Guibw51ayhofvp2lB0_9p9THaDgS796p9m_NyEc1cvl74mJR3Gll4GkR4KeLk2cNuGEZ3NMoxf5KbFPBj26pHBVFfCWz5uWPhpwZCaYBYYgPdApuWg22zA3kDQR6CcgDKyjmx0cbIbk"/>
+<span class="absolute top-3 right-3 px-2.5 py-1 rounded bg-surface/90 text-on-surface font-label-sm text-label-sm backdrop-blur">
+              Case Study
+            </span>
+</div>
+<div class="p-6 flex flex-col flex-grow justify-between space-y-4">
+<div class="space-y-2">
+<span class="text-secondary font-label-sm text-label-sm uppercase tracking-wider font-semibold">LLMs</span>
+<h4 class="font-headline-sm text-headline-sm text-editorial-navy group-hover:text-primary transition-colors cursor-pointer">
+                Fine-Tuning Domain LLMs for De-Novo Molecular Generation in Drug Discovery
+              </h4>
+<p class="font-body-ui text-body-ui text-on-surface-variant line-clamp-2">
+                How BioLogic deployed LoRA matrices on distributed tensor parallel nodes to accelerate chemical candidate screening from months to 72 hours.
+              </p>
+</div>
+<div class="pt-4 flex items-center justify-between border-t-0 bg-surface-container-low -mx-6 -mb-6 px-6 py-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-base text-primary">person</span>
+<span class="font-label-sm text-label-sm text-on-surface">Dr. Ronald Vance</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">10 min read</span>
+</div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col group overflow-hidden">
+<div class="relative aspect-video overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Autonomous swarm robotics communicating over invisible lidar networks in an advanced aerospace manufacturing bay, precision engineering, subtle teal light accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn-EPzNWm2ngb2pFAcHjASRlL3lW9h-PZ2dmiddrwMD9Gv3Z-ow55XggdbVkg6gS0qnGFnNR9A0Kqso39DphN5AQwFU0nq_HB4r5FUaOCqdHkcSeDpuR1BKyTmRIgx1XuVXOW_sMU-FdF-YZD7y5yDZaV19Mun_IO-ZhL4nTPlV_KW9juBSDbeCAlDAl254Bf1mfx-pyl2BAe7F-4zKuxiIg0yRNsIG3GwYrdxBcI"/>
+<span class="absolute top-3 right-3 px-2.5 py-1 rounded bg-surface/90 text-on-surface font-label-sm text-label-sm backdrop-blur">
+              System Audit
+            </span>
+</div>
+<div class="p-6 flex flex-col flex-grow justify-between space-y-4">
+<div class="space-y-2">
+<span class="text-secondary font-label-sm text-label-sm uppercase tracking-wider font-semibold">Autonomous Agents</span>
+<h4 class="font-headline-sm text-headline-sm text-editorial-navy group-hover:text-primary transition-colors cursor-pointer">
+                Consensus Protocols in Swarm Robotics: Mitigating Single-Point Byzantine Failures
+              </h4>
+<p class="font-body-ui text-body-ui text-on-surface-variant line-clamp-2">
+                An analysis of verifiable threshold signatures applied to multi-drone telemetry coordination during high-noise communication blackouts.
+              </p>
+</div>
+<div class="pt-4 flex items-center justify-between border-t-0 bg-surface-container-low -mx-6 -mb-6 px-6 py-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-base text-primary">person</span>
+<span class="font-label-sm text-label-sm text-on-surface">Amara Okafor</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">13 min read</span>
+</div>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col group overflow-hidden">
+<div class="relative aspect-video overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Server cluster rack glowing with green and blue data streams representing energy-efficient server nodes, sustainable cloud infrastructure concept, corporate editorial lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCabMdgZQbrp4VIG2wmz7LHQcl00THxnJhKdqF7ilVJ25TuQJeCUfT-GAHuVc3Ajw-iycEgjSY2L7fREeKJLkAWQpiH-XLufoliJou6xnCJ_LaPFhLbm_zeGNitMU8jXUZnoykbs-CYi2-1mmHmzkIft_F_uGA9W3YRW-00rspXDbnMx69sVEi3nO_x536D5R9-zV86oh7dvOYww9dL5M-MoVY6sGGyUONsZ3D2_FE"/>
+<span class="absolute top-3 right-3 px-2.5 py-1 rounded bg-surface/90 text-on-surface font-label-sm text-label-sm backdrop-blur">
+              Benchmark
+            </span>
+</div>
+<div class="p-6 flex flex-col flex-grow justify-between space-y-4">
+<div class="space-y-2">
+<span class="text-secondary font-label-sm text-label-sm uppercase tracking-wider font-semibold">MLOps</span>
+<h4 class="font-headline-sm text-headline-sm text-editorial-navy group-hover:text-primary transition-colors cursor-pointer">
+                Energy Profiling of 4-bit Quantization Kernels Across Heterogeneous Accelerators
+              </h4>
+<p class="font-body-ui text-body-ui text-on-surface-variant line-clamp-2">
+                Measuring thermal throttling and kilowatt-hour consumption during 70B parameter batched inference workloads across 4 leading chipsets.
+              </p>
+</div>
+<div class="pt-4 flex items-center justify-between border-t-0 bg-surface-container-low -mx-6 -mb-6 px-6 py-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-base text-primary">person</span>
+<span class="font-label-sm text-label-sm text-on-surface">Julian Weber</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">7 min read</span>
+</div>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col group overflow-hidden">
+<div class="relative aspect-video overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Synthetic training data generator generating complex high-resolution photorealistic cityscapes with semantic segmentation wireframes in electric violet and cyan." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6zZ_T-51fZGtt7apF6Wd45-GGoEUIirVdM0nhac0_qE5S9x-Vq6ZIwXgA-Azgqfz0sKpmVgtnqNtGDPmjwVL11bQ7OJin_CW2jGseNkk33PrYMRpv0Qn8DXy9YStP-fx8vWIgPXEqbeCsZrsyilWbefmPj8Jl8G6ZHBpaDhNv5yWwG0fs2Pb0S7lbp9ag9f6arxOd_sIWULk1mA2zFlXixi5ilyrGUXJlALut65Q"/>
+<span class="absolute top-3 right-3 px-2.5 py-1 rounded bg-surface/90 text-on-surface font-label-sm text-label-sm backdrop-blur">
+              Whitepaper
+            </span>
+</div>
+<div class="p-6 flex flex-col flex-grow justify-between space-y-4">
+<div class="space-y-2">
+<span class="text-secondary font-label-sm text-label-sm uppercase tracking-wider font-semibold">Computer Vision</span>
+<h4 class="font-headline-sm text-headline-sm text-editorial-navy group-hover:text-primary transition-colors cursor-pointer">
+                Synthetic Data Augmentation Strategies for Long-Tail Edge-Case Detection
+              </h4>
+<p class="font-body-ui text-body-ui text-on-surface-variant line-clamp-2">
+                Generating photorealistic, physics-adherent occlusion scenarios using NeRF pipelines to boost corner-case reliability in automated transport.
+              </p>
+</div>
+<div class="pt-4 flex items-center justify-between border-t-0 bg-surface-container-low -mx-6 -mb-6 px-6 py-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-base text-primary">person</span>
+<span class="font-label-sm text-label-sm text-on-surface">Priya Sundaram</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">12 min read</span>
+</div>
+</div>
+</article>
+<!-- Card 5 -->
+<article class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col group overflow-hidden">
+<div class="relative aspect-video overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A futuristic executive boardroom screen displaying algorithmic governance metrics, trust coefficients, and compliance radar graphs in modern dark blue corporate setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn9e_CG5djtqYAIBx1QnkudrsEJZ0kdndseC5tN9hsukXZ8_eKwoh-qI1agpPGZvIG6fPpEPvJYvCm9erNy3x5JFfjgM3uQUCUnqv6ZF8hIaxQ7tcKZu9QLxrVg0hV4Tsov_Rse-sSUoe5bS3WoFzkN7LeTpA6VhMS9NhDFmaFDzOtebq8iH5WenEGUVarlIT86UMHZkEr92N8LVMEcWFimgpBrVY9uH0RByi4Npg"/>
+<span class="absolute top-3 right-3 px-2.5 py-1 rounded bg-surface/90 text-on-surface font-label-sm text-label-sm backdrop-blur">
+              Governance
+            </span>
+</div>
+<div class="p-6 flex flex-col flex-grow justify-between space-y-4">
+<div class="space-y-2">
+<span class="text-secondary font-label-sm text-label-sm uppercase tracking-wider font-semibold">AI Ethics</span>
+<h4 class="font-headline-sm text-headline-sm text-editorial-navy group-hover:text-primary transition-colors cursor-pointer">
+                The EU AI Act Tier-2 Risk Threshold: Engineering Checklist for Production Teams
+              </h4>
+<p class="font-body-ui text-body-ui text-on-surface-variant line-clamp-2">
+                Actionable mitigation tactics, continuous evaluation frameworks, and automated red-teaming pipelines to ensure multi-jurisdictional compliance.
+              </p>
+</div>
+<div class="pt-4 flex items-center justify-between border-t-0 bg-surface-container-low -mx-6 -mb-6 px-6 py-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-base text-primary">person</span>
+<span class="font-label-sm text-label-sm text-on-surface">Lars Lindqvist</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">16 min read</span>
+</div>
+</div>
+</article>
+<!-- Card 6 -->
+<article class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col group overflow-hidden">
+<div class="relative aspect-video overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Fiber optic cables terminating into sleek server racks with holographic data packets illuminating neural path routers, dark moody technical photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGfeqJNL7XDIRBocl5mx2tQsB_mRIve7A7vFzM4lcScH6aLPi-ZhnrYsVuTHldQgtqU1JDddMRwYd3Y76vIzb_k3KiTJNkwrA4Y6Vt5GdBp8oiB2bAlqCieDNMZyQskbMzFi-RWa6JeO8MfyIUj4Ikr6kjAcRZegi6SvUlth-Ns3pBt_pyyAy8Sk4BJJMnzzZHdYR68sQwwqqFSl92yJMSXQt101ad65-0zAiMYhI"/>
+<span class="absolute top-3 right-3 px-2.5 py-1 rounded bg-surface/90 text-on-surface font-label-sm text-label-sm backdrop-blur">
+              Architecture
+            </span>
+</div>
+<div class="p-6 flex flex-col flex-grow justify-between space-y-4">
+<div class="space-y-2">
+<span class="text-secondary font-label-sm text-label-sm uppercase tracking-wider font-semibold">MLOps</span>
+<h4 class="font-headline-sm text-headline-sm text-editorial-navy group-hover:text-primary transition-colors cursor-pointer">
+                Zero-Downtime Hot-Swapping of Foundational Weights in High-Volume APIs
+              </h4>
+<p class="font-body-ui text-body-ui text-on-surface-variant line-clamp-2">
+                A battle-tested methodology for performing parameter updates on living model instances serving 45,000 requests per second with zero dropped calls.
+              </p>
+</div>
+<div class="pt-4 flex items-center justify-between border-t-0 bg-surface-container-low -mx-6 -mb-6 px-6 py-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-base text-primary">person</span>
+<span class="font-label-sm text-label-sm text-on-surface">Dmitri Korolyov</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">9 min read</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- 6. Topic-Specific Newsletter Subscription Box -->
+<section class="mb-16">
+<div class="bg-surface-container-lowest rounded-xl p-8 lg:p-12 shadow-sm relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8">
+<div class="max-w-xl space-y-3">
+<div class="flex items-center gap-2 text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-lg">mark_email_read</span>
+<span class="uppercase tracking-wider">Curated Special Dispatch</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-editorial-navy">
+            Subscribe to the Weekly AI Systems Briefing
+          </h3>
+<p class="font-body-editorial text-body-editorial text-on-surface-variant">
+            Delivered every Tuesday morning. Receive zero hype, zero fluff: pure architectural breakdowns, benchmark code, and paper reviews written by practicing ML engineers.
+          </p>
+<div class="flex items-center gap-4 text-outline font-label-sm text-label-sm pt-2">
+<span>• No sponsored promotions</span>
+<span>• Unsubscribe anytime</span>
+<span>• 24,000+ AI Architects subscribed</span>
+</div>
+</div>
+<div class="w-full lg:w-auto min-w-[340px] flex-shrink-0">
+<form class="space-y-3" id="newsletter-form" onsubmit="event.preventDefault(); document.getElementById('sub-success').classList.remove('hidden'); this.reset();">
+<div class="flex flex-col sm:flex-row gap-2">
+<input class="w-full bg-surface-container-low px-4 py-3 rounded-lg text-body-ui font-body-ui text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary shadow-inner" placeholder="developer@organization.com" required="" type="email"/>
+<button class="px-6 py-3 bg-primary hover:bg-editorial-navy text-on-primary font-label-md text-label-md rounded-lg transition-colors shadow shrink-0 flex items-center justify-center gap-2" type="submit">
+<span>Subscribe</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</div>
+<div class="hidden text-status-success font-label-sm text-label-sm flex items-center gap-1.5 pt-1" id="sub-success">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span>Successfully subscribed to AI Engineering Intelligence.</span>
+</div>
+</form>
+</div>
+</div>
+</section>
+<!-- Pagination & Catalog Telemetry -->
+<nav aria-label="Pagination" class="flex flex-col sm:flex-row items-center justify-between gap-6 pb-12 pt-4">
+<div class="font-label-md text-label-md text-on-surface-variant">
+        Displaying <span class="font-body-ui-medium text-on-surface">1 - 6</span> of <span class="font-body-ui-medium text-on-surface">34</span> publications
+      </div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 rounded-lg bg-surface-container-low text-outline cursor-not-allowed flex items-center justify-center transition-colors" disabled="">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center shadow-sm">
+          1
+        </button>
+<button class="w-10 h-10 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-md text-label-md flex items-center justify-center transition-colors shadow-sm">
+          2
+        </button>
+<button class="w-10 h-10 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-md text-label-md flex items-center justify-center transition-colors shadow-sm">
+          3
+        </button>
+<span class="px-2 text-outline font-label-md text-label-md">...</span>
+<button class="w-10 h-10 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-md text-label-md flex items-center justify-center transition-colors shadow-sm">
+          6
+        </button>
+<button class="w-10 h-10 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container flex items-center justify-center transition-colors shadow-sm">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+<div class="hidden sm:block">
+<a class="font-label-sm text-label-sm text-primary hover:underline flex items-center gap-1" href="#subtopic-filter-container">
+<span>Back to Top</span>
+<span class="material-symbols-outlined text-xs">arrow_upward</span>
+</a>
+</div>
+</nav>
+</div>
+</div>
+<script>
+  // Interactive pill filter toggle
+  document.querySelectorAll('.subtopic-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.subtopic-pill').forEach(p => {
+        p.classList.remove('bg-editorial-navy', 'text-on-primary');
+        p.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+      });
+      pill.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+      pill.classList.add('bg-editorial-navy', 'text-on-primary');
+    });
+  });
+
+  // Action buttons interaction
+  const rssBtn = document.getElementById('rss-button');
+  if (rssBtn) {
+    rssBtn.addEventListener('click', () => {
+      rssBtn.innerHTML = '<span class="material-symbols-outlined text-lg text-status-success">check</span><span>RSS URL Copied</span>';
+      setTimeout(() => {
+        rssBtn.innerHTML = '<span class="material-symbols-outlined text-lg text-primary">rss_feed</span><span>Subscribe via Feed (RSS)</span>';
+      }, 2500);
+    });
+  }
+
+  const alertBtn = document.getElementById('alert-button');
+  if (alertBtn) {
+    alertBtn.addEventListener('click', () => {
+      alertBtn.classList.toggle('bg-status-success');
+      alertBtn.innerHTML = alertBtn.classList.contains('bg-status-success') 
+        ? '<span class="material-symbols-outlined text-lg">check</span><span>Subscribed to Alerts</span>'
+        : '<span class="material-symbols-outlined text-lg">notifications_active</span><span>Follow AI Briefings</span>';
+    });
+  }
+</script></main><footer class="w-full bg-cms-surface-subtle shadow-[0_-1px_4px_rgba(15,23,42,0.03)] py-12"><div class="max-w-7xl mx-auto px-6 lg:px-12"><div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12"><div class="space-y-3"><div class="flex items-center gap-3"><img alt="TechPulse Brand Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB22PKhgOBB6-96ft4kz1811DfJV770vm4T88yD-YtHkeZkrFlFOkRAIkRimCOvSkSZt7pHP6gcNUXaut3YA7Vu5UVc3a-i7LSEnjSfUY1b11R-zi0KHXQcI6jwn3SLpvZh0XeSs1Pjv4Nh0lLc9Ebz69r54I-yE62YpKV0XZO97LBIjJWrHP4RtN1hRKF1PCR-QbWF_MhLfh5nUSnVgWlfsVqMsdL2kdSI8_JSG4Q"/><span class="font-headline-sm text-headline-sm text-editorial-navy">TechPulse</span></div><p class="font-body-ui text-body-ui text-on-surface-variant">The definitive enterprise journal examining systems architecture, artificial intelligence, and engineering operations at scale.</p></div><div><h4 class="font-label-md text-label-md text-on-surface uppercase mb-4 tracking-wider">Editorial Topics</h4><ul class="space-y-2"><li class="font-body-ui text-body-ui text-on-surface-variant hover:text-on-surface transition-colors"><a data-path="industry-insights" href="#">Systems Architecture</a></li><li class="font-body-ui text-body-ui text-on-surface-variant hover:text-on-surface transition-colors"><a data-path="industry-insights" href="#">Enterprise AI</a></li><li class="font-body-ui text-body-ui text-on-surface-variant hover:text-on-surface transition-colors"><a data-path="industry-insights" href="#">Cloud Security</a></li><li class="font-body-ui text-body-ui text-on-surface-variant hover:text-on-surface transition-colors"><a data-path="industry-insights" href="#">DevOps Strategy</a></li></ul></div><div><h4 class="font-label-md text-label-md text-on-surface uppercase mb-4 tracking-wider">Publication</h4><ul class="space-y-2"><li class="font-body-ui text-body-ui text-on-surface-variant hover:text-on-surface transition-colors"><a data-path="about-us" href="#">About the Team</a></li><li class="font-body-ui text-body-ui text-on-surface-variant hover:text-on-surface transition-colors"><a data-path="about-us" href="#">Editorial Standards</a></li><li class="font-body-ui text-body-ui text-on-surface-variant hover:text-on-surface transition-colors"><a data-path="blogs" href="#">Article Archive</a></li><li class="font-body-ui text-body-ui text-on-surface-variant hover:text-on-surface transition-colors"><a data-path="categories" href="#">Topic Taxonomy</a></li></ul></div><div><h4 class="font-label-md text-label-md text-on-surface uppercase mb-4 tracking-wider">Enterprise Intelligence</h4><p class="font-body-ui text-body-ui text-on-surface-variant mb-3">Subscribe to bi-weekly executive briefings on enterprise technology strategy.</p><div class="flex gap-2"><input class="w-full bg-surface-container-low px-3 py-1.5 rounded-lg text-body-ui font-body-ui text-on-surface placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-primary" placeholder="work@enterprise.com" type="email"/><button class="px-3 py-1.5 bg-primary text-on-primary font-label-md text-label-md rounded-lg hover:bg-editorial-navy transition-colors shrink-0" type="button">Join</button></div></div></div><div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4"><p class="font-label-sm text-label-sm text-on-surface-variant">© 2025 TechPulse Enterprise Media Group. All rights reserved.</p><div class="flex items-center gap-6"><span class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface cursor-pointer">Privacy Policy</span><span class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface cursor-pointer">Terms of Service</span><span class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface cursor-pointer">Security Disclosures</span></div></div></div></footer></body></html>

@@ -1,0 +1,20 @@
+{
+  "name": "techpulse-corporate-tech-blog-cms",
+  "version": "1.0.0",
+  "description": "Production Technology Blog CMS Platform built with MERN stack and Stitch AI design system",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "server": "node server/server.js",
+    "client": "npm run dev --prefix client",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "build": "npm run build --prefix client",
+    "seed": "node server/scripts/seed.js"
+  },
+  "keywords": ["techpulse", "cms", "blog", "mern", "react", "express", "mongodb"],
+  "author": "TechPulse Team",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
