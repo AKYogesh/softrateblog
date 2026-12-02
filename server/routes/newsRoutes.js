@@ -6,9 +6,10 @@ const Category = require('../models/Category');
 const Author = require('../models/Author');
 const ActivityLog = require('../models/ActivityLog');
 const { refreshExternalNews, DEFAULT_SOURCES } = require('../services/rssNewsService');
-const { protect } = require('../middleware/auth');
+const { protect, authorize } = require('../middleware/auth');
+const { escapeRegex, isValidObjectId } = require('../utils/validators');
 
-router.use(protect);
+router.use(protect, authorize('admin', 'editor'));
 
 // POST /api/admin/news/refresh - Trigger news fetch from legitimate feeds
 router.post('/refresh', async (req, res) => {
@@ -30,8 +31,8 @@ router.get('/', async (req, res) => {
       query.status = status;
     }
 
-    if (search && search.trim()) {
-      const term = search.trim();
+    if (search && typeof search === 'string' && search.trim()) {
+      const term = escapeRegex(search.trim());
       query.$or = [
         { title: { $regex: term, $options: 'i' } },
         { description: { $regex: term, $options: 'i' } },
@@ -71,6 +72,9 @@ router.get('/', async (req, res) => {
 // PUT /api/admin/news/:id/status - Change news status (saved / rejected / inbox)
 router.put('/:id/status', async (req, res) => {
   try {
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ success: false, message: 'Invalid news item ID.' });
+    }
     const { status } = req.body;
     if (!['inbox', 'saved', 'rejected'].includes(status)) {
       return res.status(400).json({ success: false, message: 'Invalid status.' });
@@ -95,6 +99,9 @@ router.put('/:id/status', async (req, res) => {
 // POST /api/admin/news/:id/convert - Convert external research into an editorial draft article
 router.post('/:id/convert', async (req, res) => {
   try {
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ success: false, message: 'Invalid news item ID.' });
+    }
     const newsItem = await ExternalNews.findById(req.params.id);
     if (!newsItem) {
       return res.status(404).json({ success: false, message: 'News item not found.' });

@@ -5,6 +5,7 @@ const Tag = require('../models/Tag');
 const Post = require('../models/Post');
 const ExternalNews = require('../models/ExternalNews');
 const ActivityLog = require('../models/ActivityLog');
+const { AGENTIC_ARTICLE_CONTENT } = require('./agenticArticleContent');
 
 const seedDatabase = async () => {
   try {
@@ -26,6 +27,14 @@ const seedDatabase = async () => {
 
     // 2. Seed Categories
     const categoriesData = [
+      {
+        name: 'Artificial Intelligence',
+        slug: 'artificial-intelligence',
+        description: 'Enterprise agentic AI architectures, multi-agent workflow orchestration, foundation model governance, and autonomous operational systems.',
+        icon: 'psychology',
+        color: 'secondary',
+        featured: true
+      },
       {
         name: 'AI Systems',
         slug: 'ai-systems',
@@ -159,6 +168,8 @@ const seedDatabase = async () => {
 
     // 4. Seed Tags
     const tagsData = [
+      'Agentic AI', 'Autonomous Agents', 'Multi-Agent Systems',
+      'Workflow Orchestration', 'AI Governance', 'Enterprise Operations',
       'Enterprise AI', 'Cloud Architecture', 'Distributed Computing',
       'GPU Infrastructure', 'vLLM', 'Zero Trust', 'DevOps', 'eBPF',
       'High Throughput', 'Microservices', 'Post-Quantum', 'CI/CD'
@@ -175,7 +186,44 @@ const seedDatabase = async () => {
 
     // 5. Seed Articles matching Stitch Designs
     const postsData = [
-      // Lead Hero Article from Homepage
+      // Primary Featured Homepage Article (2026)
+      {
+        title: 'Beyond Chatbots: How Agentic AI Is Transforming Enterprise Operations in 2026',
+        slug: 'beyond-chatbots-how-agentic-ai-is-transforming-enterprise-operations-in-2026',
+        excerpt: 'How autonomous, goal-directed AI agents move beyond reactive chat interfaces to plan, invoke enterprise tools, orchestrate multi-step workflows, and enforce governance across engineering, support, finance, and analytics.',
+        featuredImage: '/images/agentic-ai-enterprise-2026.jpg',
+        featuredImageCaption: 'Autonomous agent orchestration topology combining planning, tool execution, and zero-trust enterprise governance.',
+        author: authorMap['dr-elena-vance']._id,
+        category: categoryMap['artificial-intelligence']._id,
+        tags: [
+          tagMap['agentic-ai']._id,
+          tagMap['autonomous-agents']._id,
+          tagMap['multi-agent-systems']._id,
+          tagMap['workflow-orchestration']._id,
+          tagMap['ai-governance']._id,
+          tagMap['enterprise-operations']._id
+        ],
+        status: 'published',
+        publishedAt: new Date(),
+        readingTime: '7 min read',
+        isFeatured: true,
+        isTrending: true,
+        isEditorsPick: true,
+        rankOrder: 1,
+        views: 18450,
+        likes: 642,
+        benchmarks: {
+          reportName: 'Editorial Feature',
+          version: '2026 Edition',
+          headline: 'Goal-directed reasoning & bounded tool execution',
+          efficiency: 'Policy-Enforced Autonomy'
+        },
+        seoTitle: 'Beyond Chatbots: How Agentic AI Is Transforming Enterprise Operations in 2026',
+        seoDescription: 'Explore how autonomous Agentic AI systems move beyond reactive chatbots to orchestrate multi-step enterprise workflows across software engineering, support, finance, and analytics.',
+        content: AGENTIC_ARTICLE_CONTENT
+      },
+
+      // Supporting Trending Article
       {
         title: 'The Next Horizon: Enterprise Multi-Agent Systems in Production',
         slug: 'the-next-horizon-enterprise-multi-agent-systems-in-production',
@@ -187,7 +235,7 @@ const seedDatabase = async () => {
         status: 'published',
         publishedAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 2), // 2 days ago
         readingTime: '6 min read',
-        isFeatured: true,
+        isFeatured: false,
         isTrending: true,
         views: 34820,
         likes: 1240,

@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const upload = require('../middleware/upload');
-const { protect } = require('../middleware/auth');
+const { protect, authorize } = require('../middleware/auth');
 const cloudinary = require('cloudinary').v2;
 const fs = require('fs');
 
@@ -14,7 +14,7 @@ if (process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY) {
 }
 
 // POST /api/upload - Single image upload
-router.post('/', protect, upload.single('image'), async (req, res) => {
+router.post('/', protect, authorize('admin', 'editor'), upload.single('image'), async (req, res) => {
   try {
     if (!req.file) {
       return res.status(400).json({ success: false, message: 'Please select an image file to upload.' });

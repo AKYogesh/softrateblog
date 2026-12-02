@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const Post = require('../models/Post');
 const Category = require('../models/Category');
+const { escapeRegex, isValidObjectId } = require('../utils/validators');
 
 // GET /api/posts - Public article catalog
 router.get('/', async (req, res) => {
@@ -9,17 +10,28 @@ router.get('/', async (req, res) => {
     const { category, search, sort = 'newest', page = 1, limit = 9 } = req.query;
     const query = { status: 'published' };
 
+    const pageNum = Math.max(1, parseInt(page, 10) || 1);
+    const limitNum = Math.min(50, Math.max(1, parseInt(limit, 10) || 9));
+
     // Category filter
     if (category && category !== 'all') {
-      const catDoc = await Category.findOne({ slug: category });
-      if (catDoc) {
-        query.category = catDoc._id;
+      const catDoc = await Category.findOne({ slug: String(category) });
+      if (!catDoc) {
+        return res.json({
+          success: true,
+          count: 0,
+          total: 0,
+          page: pageNum,
+          pages: 0,
+          data: []
+        });
       }
+      query.category = catDoc._id;
     }
 
     // Search filter
-    if (search && search.trim()) {
-      const term = search.trim();
+    if (search && typeof search === 'string' && search.trim()) {
+      const term = escapeRegex(search.trim());
       query.$or = [
         { title: { $regex: term, $options: 'i' } },
         { excerpt: { $regex: term, $options: 'i' } }
@@ -36,8 +48,6 @@ router.get('/', async (req, res) => {
       sortOption = { likes: -1, publishedAt: -1 };
     }
 
-    const pageNum = parseInt(page, 10) || 1;
-    const limitNum = parseInt(limit, 10) || 9;
     const skip = (pageNum - 1) * limitNum;
 
     const total = await Post.countDocuments(query);
@@ -136,6 +146,9 @@ router.get('/editors-picks', async (req, res) => {
 // GET /api/posts/related/:id - 3 related articles
 router.get('/related/:id', async (req, res) => {
   try {
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ success: false, message: 'Invalid article ID' });
+    }
     const currentPost = await Post.findById(req.params.id);
     if (!currentPost) {
       return res.status(404).json({ success: false, message: 'Article not found' });
@@ -169,10 +182,10 @@ router.get('/related/:id', async (req, res) => {
   }
 });
 
-// GET /api/posts/:slug - Full article deep dive
+// GET /api/posts/:slug - Full article deep dive (published articles only)
 router.get('/:slug', async (req, res) => {
   try {
-    const post = await Post.findOne({ slug: req.params.slug })
+    const post = await Post.findOne({ slug: req.params.slug, status: 'published' })
       .populate('author', 'name role bio avatar company email website paperCount socialLinks')
       .populate('category', 'name slug color icon description')
       .populate('tags', 'name slug');
@@ -217,8 +230,11 @@ router.get('/:slug', async (req, res) => {
 // POST /api/posts/:id/like - Like article
 router.post('/:id/like', async (req, res) => {
   try {
-    const post = await Post.findByIdAndUpdate(
-      req.params.id,
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ success: false, message: 'Invalid article ID' });
+    }
+    const post = await Post.findOneAndUpdate(
+      { _id: req.params.id, status: 'published' },
       { $inc: { likes: 1 } },
       { new: true }
     ).select('likes');

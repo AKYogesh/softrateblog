@@ -1,10 +1,21 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { api } from '../../services/api';
 import ReadingProgressBar from '../../components/public/ReadingProgressBar';
 import SocialShareBar from '../../components/public/SocialShareBar';
 import TableOfContents from '../../components/public/TableOfContents';
 import ArticleCard from '../../components/public/ArticleCard';
+
+const upsertMetaTag = (attrName, attrValue, content) => {
+  if (!content) return;
+  let el = document.head.querySelector(`meta[${attrName}="${attrValue}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attrName, attrValue);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+};
 
 export default function ArticleDetailPage() {
   const { slug } = useParams();
@@ -13,12 +24,12 @@ export default function ArticleDetailPage() {
   const [relatedPosts, setRelatedPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [largeFont, setLargeFont] = useState(false);
-  const [copiedCode, setCopiedCode] = useState(false);
   const [authorFollowed, setAuthorFollowed] = useState(false);
 
   useEffect(() => {
     const fetchArticle = async () => {
       setLoading(true);
+      setPost(null);
       window.scrollTo(0, 0);
       try {
         const res = await api.getPostBySlug(slug);
@@ -42,12 +53,54 @@ export default function ArticleDetailPage() {
     fetchArticle();
   }, [slug]);
 
-  const handleCopyCode = () => {
-    const codeText = `class DistributedInferenceEngine:\n    """Manages dynamic KV cache allocation and fallback channels."""\n    def __init__(self, cluster_topology: ClusterConfig):\n        self.topology = cluster_topology\n        self.paged_allocator = PagedBlockManager(\n            block_size=16, \n            watermark_ratio=0.88\n        )\n        self.circuit_breaker = AdaptiveBackoffGate(max_p99_ms=450)\n\n    async def route_inference(self, prompt_token_ids: List[int]) -> AsyncIterator:\n        block_table = await self.paged_allocator.reserve_slot(prompt_token_ids)\n        if self.circuit_breaker.is_saturated():\n            return await self.invoke_hedged_local_fallback(prompt_token_ids)\n        return self.stream_continuous_batch(block_table)`;
-    navigator.clipboard?.writeText(codeText);
-    setCopiedCode(true);
-    setTimeout(() => setCopiedCode(false), 2000);
-  };
+  // Dynamic SEO, Canonical URL, and Open Graph Metadata
+  useEffect(() => {
+    if (!post) return;
+    const prevTitle = document.title;
+    const seoTitle = post.seoTitle || post.title;
+    const seoDesc = post.seoDescription || post.excerpt || '';
+    const canonicalUrl = `${window.location.origin}/article/${post.slug}`;
+    const imageUrl = post.featuredImage?.startsWith('http')
+      ? post.featuredImage
+      : `${window.location.origin}${post.featuredImage || ''}`;
+    const tagKeywords = Array.isArray(post.tags) ? post.tags.map((t) => t.name).filter(Boolean).join(', ') : '';
+
+    document.title = `${seoTitle} | TechPulse`;
+    upsertMetaTag('name', 'description', seoDesc);
+    if (tagKeywords) upsertMetaTag('name', 'keywords', tagKeywords);
+    upsertMetaTag('property', 'og:type', 'article');
+    upsertMetaTag('property', 'og:title', seoTitle);
+    upsertMetaTag('property', 'og:description', seoDesc);
+    if (imageUrl) upsertMetaTag('property', 'og:image', imageUrl);
+    upsertMetaTag('property', 'og:url', canonicalUrl);
+
+    let canonicalEl = document.head.querySelector('link[rel="canonical"]');
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link');
+      canonicalEl.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.setAttribute('href', canonicalUrl);
+
+    return () => {
+      document.title = prevTitle;
+    };
+  }, [post]);
+
+  // Extract Table of Contents sections dynamically from article headings
+  const tocSections = useMemo(() => {
+    if (!post?.content || typeof DOMParser === 'undefined') return [];
+    const doc = new DOMParser().parseFromString(post.content, 'text/html');
+    const headings = Array.from(doc.querySelectorAll('h2'));
+    return headings
+      .map((h2) => {
+        const parentSec = h2.closest('section[id]');
+        const id = h2.getAttribute('id') || parentSec?.getAttribute('id');
+        const title = h2.textContent?.trim();
+        return id && title ? { id, title } : null;
+      })
+      .filter(Boolean);
+  }, [post?.content]);
 
   if (loading) {
     return (
@@ -180,7 +233,7 @@ export default function ArticleDetailPage() {
           {/* Central Reading Column (8 cols ~ 720px) */}
           <article className="col-span-1 lg:col-span-8 space-y-10" id="article-body">
             
-            {/* Hero Infographic / Schematic Feature */}
+            {/* Hero Infographic / Featured Visual */}
             <figure className="rounded-xl overflow-hidden shadow-md bg-surface-container-lowest border border-crisp/60 group">
               <div className="relative overflow-hidden aspect-[16/9]">
                 <img
@@ -188,17 +241,18 @@ export default function ArticleDetailPage() {
                   src={post.featuredImage}
                   alt={post.title}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-editorial-navy/80 via-editorial-navy/10 to-transparent flex items-end p-6">
+                <div className="absolute inset-0 bg-gradient-to-t from-editorial-navy/70 via-editorial-navy/10 to-transparent flex items-end p-6">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-surface/90 backdrop-blur-md text-on-surface font-label-md text-label-md font-medium">
                     <span className="material-symbols-outlined text-sm text-primary">hub</span>
-                    Figure 1.0: Canonical Systems Architecture Fabric (v3.4-alpha)
+                    {category.name || 'Technical Feature'}
                   </span>
                 </div>
               </div>
-              <figcaption className="p-4 bg-cms-surface-subtle font-body-ui text-body-ui text-on-surface-variant flex items-center justify-between text-sm border-t border-crisp/40">
-                <span>{post.featuredImageCaption || 'High-concurrency model gateway with preemptive KV-cache replication and hardware accelerator autoscaling.'}</span>
-                <span className="font-code-inline text-code-inline text-outline">arch-spec-2026.svg</span>
-              </figcaption>
+              {post.featuredImageCaption && (
+                <figcaption className="p-4 bg-cms-surface-subtle font-body-ui text-body-ui text-on-surface-variant text-sm border-t border-crisp/40">
+                  {post.featuredImageCaption}
+                </figcaption>
+              )}
             </figure>
 
             {/* Article Content Render */}
@@ -207,170 +261,26 @@ export default function ArticleDetailPage() {
               dangerouslySetInnerHTML={{ __html: post.content }}
             />
 
-            {/* Interactive Code Snippet Block */}
-            <section className="space-y-4 pt-4" id="kv-cache-optimization">
-              <div className="rounded-xl overflow-hidden shadow-md bg-editorial-navy border border-crisp/20">
-                <div className="flex items-center justify-between px-4 py-3 bg-surface-container-highest/20 border-b border-crisp/10">
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-status-danger inline-block"></span>
-                    <span className="w-3 h-3 rounded-full bg-secondary-fixed inline-block"></span>
-                    <span className="w-3 h-3 rounded-full bg-status-success inline-block"></span>
-                    <span className="ml-2 font-code-inline text-code-inline text-on-primary-container text-xs">
-                      orchestrator_router.py
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleCopyCode}
-                    className={`flex items-center gap-1.5 px-2.5 py-1 rounded text-label-sm font-label-sm transition-colors ${
-                      copiedCode
-                        ? 'bg-status-success text-on-primary'
-                        : 'bg-surface-container-highest/40 hover:bg-surface-container-highest text-on-primary'
-                    }`}
-                  >
-                    <span className="material-symbols-outlined text-xs">
-                      {copiedCode ? 'done' : 'content_copy'}
-                    </span>
-                    <span>{copiedCode ? 'Copied!' : 'Copy Code'}</span>
-                  </button>
-                </div>
-                <pre className="p-5 font-code-inline text-code-inline text-primary-fixed overflow-x-auto leading-relaxed text-sm">
-                  <code>{`class DistributedInferenceEngine:
-    """Manages dynamic KV cache allocation and fallback channels."""
-    def __init__(self, cluster_topology: ClusterConfig):
-        self.topology = cluster_topology
-        self.paged_allocator = PagedBlockManager(
-            block_size=16, 
-            watermark_ratio=0.88
-        )
-        self.circuit_breaker = AdaptiveBackoffGate(max_p99_ms=450)
-
-    async def route_inference(self, prompt_token_ids: List[int]) -> AsyncIterator:
-        block_table = await self.paged_allocator.reserve_slot(prompt_token_ids)
-        if self.circuit_breaker.is_saturated():
-            return await self.invoke_hedged_local_fallback(prompt_token_ids)
-        
-        return self.stream_continuous_batch(block_table)`}</code>
-                </pre>
-              </div>
-            </section>
-
-            {/* Structured Empirical Comparison Table */}
-            <section className="space-y-4 pt-4" id="latency-benchmarks">
-              <div className="flex items-center gap-3">
-                <span className="font-code-inline text-code-inline px-2 py-0.5 rounded bg-surface-container text-primary font-bold">
-                  02
-                </span>
-                <h2 className="font-headline-md text-headline-md text-editorial-navy font-semibold">
-                  Empirical Serving Paradigms
-                </h2>
-              </div>
-              <p className="font-body-editorial text-body-editorial text-on-surface leading-loose">
-                To determine optimal serving software stacks for high-throughput enterprise workloads, we evaluated latency, concurrency scalability, and resource saturation under standardized benchmarks:
-              </p>
-
-              <div className="overflow-x-auto rounded-xl shadow-sm bg-surface-container-lowest border border-crisp/70">
-                <table className="w-full text-left border-collapse">
-                  <thead>
-                    <tr className="bg-cms-surface-subtle border-b border-crisp text-xs">
-                      <th className="py-3.5 px-4 font-label-md text-label-md text-editorial-navy uppercase font-semibold">Architecture Framework</th>
-                      <th className="py-3.5 px-4 font-label-md text-label-md text-editorial-navy uppercase font-semibold">Time-To-First-Token</th>
-                      <th className="py-3.5 px-4 font-label-md text-label-md text-editorial-navy uppercase font-semibold">Inter-Token Latency</th>
-                      <th className="py-3.5 px-4 font-label-md text-label-md text-editorial-navy uppercase font-semibold">Max Concurrency</th>
-                      <th className="py-3.5 px-4 font-label-md text-label-md text-editorial-navy uppercase font-semibold">Efficiency Score</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-crisp font-body-ui text-body-ui text-sm">
-                    <tr className="hover:bg-surface-container-low transition-colors">
-                      <td className="py-3 px-4 font-body-ui-medium text-editorial-navy flex items-center gap-2 font-medium">
-                        <span className="w-2 h-2 rounded-full bg-status-success"></span>
-                        vLLM + PagedAttention
-                      </td>
-                      <td className="py-3 px-4 text-on-surface-variant font-code-inline text-code-inline">142 ms</td>
-                      <td className="py-3 px-4 text-on-surface-variant font-code-inline text-code-inline">12.4 ms/tok</td>
-                      <td className="py-3 px-4 text-on-surface">256 concurrent</td>
-                      <td className="py-3 px-4">
-                        <span className="inline-flex px-2 py-0.5 rounded bg-secondary-container/50 text-on-secondary-container font-label-sm text-label-sm font-semibold">9.4 / 10</span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-surface-container-low transition-colors">
-                      <td className="py-3 px-4 font-body-ui-medium text-editorial-navy flex items-center gap-2 font-medium">
-                        <span className="w-2 h-2 rounded-full bg-primary"></span>
-                        TGI (Text Generation Inf.)
-                      </td>
-                      <td className="py-3 px-4 text-on-surface-variant font-code-inline text-code-inline">188 ms</td>
-                      <td className="py-3 px-4 text-on-surface-variant font-code-inline text-code-inline">15.1 ms/tok</td>
-                      <td className="py-3 px-4 text-on-surface">192 concurrent</td>
-                      <td className="py-3 px-4">
-                        <span className="inline-flex px-2 py-0.5 rounded bg-surface-container text-primary font-label-sm text-label-sm font-semibold">8.7 / 10</span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-surface-container-low transition-colors">
-                      <td className="py-3 px-4 font-body-ui-medium text-editorial-navy flex items-center gap-2 font-medium">
-                        <span className="w-2 h-2 rounded-full bg-outline"></span>
-                        TensorRT-LLM (Optimized)
-                      </td>
-                      <td className="py-3 px-4 text-on-surface-variant font-code-inline text-code-inline">98 ms</td>
-                      <td className="py-3 px-4 text-on-surface-variant font-code-inline text-code-inline">9.8 ms/tok</td>
-                      <td className="py-3 px-4 text-on-surface">320 concurrent</td>
-                      <td className="py-3 px-4">
-                        <span className="inline-flex px-2 py-0.5 rounded bg-secondary-container/50 text-on-secondary-container font-label-sm text-label-sm font-semibold">9.8 / 10</span>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </section>
-
-            {/* Operational Resilience Checklist */}
-            <section className="space-y-4 pt-4" id="resilience-fallbacks">
-              <div className="flex items-center gap-3">
-                <span className="font-code-inline text-code-inline px-2 py-0.5 rounded bg-surface-container text-primary font-bold">
-                  03
-                </span>
-                <h2 className="font-headline-md text-headline-md text-editorial-navy font-semibold">
-                  Production Fallback Checklist
-                </h2>
-              </div>
-              <p className="font-body-editorial text-body-editorial text-on-surface leading-loose">
-                High availability in systems architecture requires structured failure isolation rather than binary failures:
-              </p>
-              <ul className="space-y-3 font-body-editorial text-body-editorial text-on-surface">
-                <li className="flex items-start gap-3 p-3.5 rounded-lg bg-surface-container-lowest shadow-sm border border-crisp/60">
-                  <span className="material-symbols-outlined text-status-success mt-0.5 shrink-0">check_circle</span>
-                  <div>
-                    <strong className="font-headline-sm text-headline-sm text-editorial-navy block mb-0.5 font-semibold">
-                      Tiered Quantization Hot-Swapping
-                    </strong>
-                    Deploy smaller FP8/AWQ fallback checkpoints to take secondary queue traffic whenever GPU high-watermark memory exceeds 92%.
-                  </div>
-                </li>
-                <li className="flex items-start gap-3 p-3.5 rounded-lg bg-surface-container-lowest shadow-sm border border-crisp/60">
-                  <span className="material-symbols-outlined text-status-success mt-0.5 shrink-0">check_circle</span>
-                  <div>
-                    <strong className="font-headline-sm text-headline-sm text-editorial-navy block mb-0.5 font-semibold">
-                      Stateless Streaming Session Re-routing
-                    </strong>
-                    Implement distributed Redis token counters ensuring that interrupted SSE reconnect seamlessly with zero prompt token re-computation.
-                  </div>
-                </li>
-              </ul>
-            </section>
-
             {/* Topic Taxonomy Tags */}
             <div className="pt-6 border-t border-crisp flex flex-wrap items-center gap-2">
               <span className="font-label-md text-label-md text-outline uppercase tracking-wider mr-2 font-semibold">
                 Taxonomy:
               </span>
-              <span className="px-3 py-1 rounded bg-surface-container text-primary font-label-md text-label-md">
-                {category.name || 'Enterprise AI'}
-              </span>
-              <span className="px-3 py-1 rounded bg-surface-container text-primary font-label-md text-label-md">
-                Cloud Architecture
-              </span>
-              <span className="px-3 py-1 rounded bg-surface-container text-primary font-label-md text-label-md">
-                Distributed Computing
-              </span>
+              <Link
+                to={`/category/${category.slug || 'ai-systems'}`}
+                className="px-3 py-1 rounded bg-surface-container text-primary hover:bg-primary hover:text-on-primary transition-colors font-label-md text-label-md font-medium"
+              >
+                {category.name || 'Artificial Intelligence'}
+              </Link>
+              {Array.isArray(post.tags) && post.tags.map((tag) => (
+                <Link
+                  key={tag._id || tag.slug || tag.name}
+                  to={`/search?q=${encodeURIComponent(tag.name)}`}
+                  className="px-3 py-1 rounded bg-surface-container text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md"
+                >
+                  {tag.name}
+                </Link>
+              ))}
             </div>
 
             {/* Comprehensive Author Bio Box */}
@@ -463,7 +373,7 @@ export default function ArticleDetailPage() {
           </article>
 
           {/* Right Sticky Table of Contents Sidebar */}
-          <TableOfContents />
+          <TableOfContents sections={tocSections} />
 
         </div>
       </main>

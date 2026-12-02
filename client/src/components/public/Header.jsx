@@ -89,13 +89,7 @@ export default function Header() {
             <span className="font-medium">Admin CMS</span>
           </Link>
 
-          {/* Profile / Avatar */}
-          <img
-            alt={user ? user.name : "Profile"}
-            className="w-8 h-8 rounded-full object-cover border border-crisp shadow-sm"
-            src={user?.avatar || "https://lh3.googleusercontent.com/aida-public/AB6AXuC5kJOOywsCEAfNASX2Y64jL-LvptSxw9nZfXB2ct1N84Whtyh5jgbe-Q-RsHkJb5wGZCTb6b5J5Mmf_cfXdfOPtWNS0bJeMHjP-aE6_ddTJIOHwO07mtKFE6lliozhdGalR-7PPy_ympfeFlNELTi_QmGzHVLBPqeX7pbbn_gvGJBKqpAUgBEgqw74b05pkfDbHNzkE6WaYX758V-eYcxUd8R7MHFZvg0_3MZnkgw"}
-            title={user ? `Logged in as ${user.name}` : "TechPulse Staff"}
-          />
+          
 
           {/* Mobile Hamburger Toggle */}
           <button

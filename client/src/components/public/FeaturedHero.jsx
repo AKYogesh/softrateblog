@@ -92,7 +92,7 @@ export default function FeaturedHero({ post }) {
                   to={`/article/${post.slug}`}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-on-primary font-body-ui-medium text-body-ui-medium hover:bg-editorial-navy shadow-sm transition-all"
                 >
-                  <span>Read Full Essay</span>
+                  <span>Read More</span>
                   <span className="material-symbols-outlined text-sm">arrow_forward</span>
                 </Link>
               </div>

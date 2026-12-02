@@ -6,10 +6,21 @@ const Tag = require('../models/Tag');
 const Author = require('../models/Author');
 const ExternalNews = require('../models/ExternalNews');
 const ActivityLog = require('../models/ActivityLog');
-const { protect } = require('../middleware/auth');
+const { protect, authorize } = require('../middleware/auth');
+const { escapeRegex, isValidObjectId } = require('../utils/validators');
 
 // Protect all admin routes
-router.use(protect);
+router.use(protect, authorize('admin', 'editor'));
+
+const pickFields = (source, allowed) => {
+  const result = {};
+  for (const key of allowed) {
+    if (source[key] !== undefined) {
+      result[key] = source[key];
+    }
+  }
+  return result;
+};
 
 // Helper to generate slug
 const generateSlug = (text) => {
@@ -98,8 +109,8 @@ router.get('/posts', async (req, res) => {
     if (category && category !== 'all') {
       query.category = category;
     }
-    if (search && search.trim()) {
-      const term = search.trim();
+    if (search && typeof search === 'string' && search.trim()) {
+      const term = escapeRegex(search.trim());
       query.$or = [
         { title: { $regex: term, $options: 'i' } },
         { excerpt: { $regex: term, $options: 'i' } }
@@ -138,6 +149,9 @@ router.get('/posts', async (req, res) => {
 // GET /api/admin/posts/:id
 router.get('/posts/:id', async (req, res) => {
   try {
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ success: false, message: 'Invalid article ID' });
+    }
     const post = await Post.findById(req.params.id)
       .populate('author')
       .populate('category')
@@ -245,12 +259,20 @@ router.post('/posts', async (req, res) => {
 // PUT /api/admin/posts/:id
 router.put('/posts/:id', async (req, res) => {
   try {
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ success: false, message: 'Invalid article ID' });
+    }
     let post = await Post.findById(req.params.id);
     if (!post) {
       return res.status(404).json({ success: false, message: 'Article not found' });
     }
 
-    const updates = { ...req.body };
+    const updates = pickFields(req.body, [
+      'title', 'slug', 'excerpt', 'content', 'featuredImage', 'featuredImageCaption',
+      'author', 'category', 'tags', 'status', 'scheduledAt',
+      'isFeatured', 'isTrending', 'isEditorsPick', 'rankOrder',
+      'benchmarks', 'seoTitle', 'seoDescription', 'sourceUrl', 'sourceName'
+    ]);
 
     if (updates.title && !updates.slug) {
       // Keep existing slug unless updated explicitly
@@ -292,12 +314,18 @@ router.put('/posts/:id', async (req, res) => {
 // DELETE /api/admin/posts/:id
 router.delete('/posts/:id', async (req, res) => {
   try {
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ success: false, message: 'Invalid article ID' });
+    }
     const post = await Post.findById(req.params.id);
     if (!post) {
       return res.status(404).json({ success: false, message: 'Article not found' });
     }
 
     await Post.findByIdAndDelete(req.params.id);
+    if (post.author) {
+      await Author.updateOne({ _id: post.author, paperCount: { $gt: 0 } }, { $inc: { paperCount: -1 } });
+    }
 
     await ActivityLog.create({
       action: 'POST_DELETED',
@@ -316,6 +344,9 @@ router.delete('/posts/:id', async (req, res) => {
 // POST /api/admin/posts/:id/publish - Quick publish toggle
 router.post('/posts/:id/publish', async (req, res) => {
   try {
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ success: false, message: 'Invalid article ID' });
+    }
     const post = await Post.findById(req.params.id);
     if (!post) {
       return res.status(404).json({ success: false, message: 'Article not found' });
@@ -362,7 +393,12 @@ router.post('/categories', async (req, res) => {
 
 router.put('/categories/:id', async (req, res) => {
   try {
-    const category = await Category.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ success: false, message: 'Invalid category ID' });
+    }
+    const catUpdates = pickFields(req.body, ['name', 'slug', 'description', 'icon', 'color', 'featured']);
+    if (catUpdates.slug) catUpdates.slug = generateSlug(catUpdates.slug);
+    const category = await Category.findByIdAndUpdate(req.params.id, catUpdates, { new: true, runValidators: true });
     if (!category) {
       return res.status(404).json({ success: false, message: 'Category not found' });
     }
@@ -374,6 +410,9 @@ router.put('/categories/:id', async (req, res) => {
 
 router.delete('/categories/:id', async (req, res) => {
   try {
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ success: false, message: 'Invalid category ID' });
+    }
     const postsUsing = await Post.countDocuments({ category: req.params.id });
     if (postsUsing > 0) {
       return res.status(400).json({
@@ -418,7 +457,11 @@ router.post('/authors', async (req, res) => {
 
 router.put('/authors/:id', async (req, res) => {
   try {
-    const author = await Author.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ success: false, message: 'Invalid author ID' });
+    }
+    const authorUpdates = pickFields(req.body, ['name', 'role', 'company', 'bio', 'avatar', 'email', 'website', 'socialLinks']);
+    const author = await Author.findByIdAndUpdate(req.params.id, authorUpdates, { new: true, runValidators: true });
     if (!author) {
       return res.status(404).json({ success: false, message: 'Author not found' });
     }
@@ -430,6 +473,9 @@ router.put('/authors/:id', async (req, res) => {
 
 router.delete('/authors/:id', async (req, res) => {
   try {
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ success: false, message: 'Invalid author ID' });
+    }
     const postsUsing = await Post.countDocuments({ author: req.params.id });
     if (postsUsing > 0) {
       return res.status(400).json({
@@ -464,6 +510,9 @@ router.post('/tags', async (req, res) => {
 
 router.delete('/tags/:id', async (req, res) => {
   try {
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ success: false, message: 'Invalid tag ID' });
+    }
     await Tag.findByIdAndDelete(req.params.id);
     res.json({ success: true, message: 'Tag deleted successfully.' });
   } catch (error) {

@@ -26,7 +26,9 @@ const fileFilter = (req, file, cb) => {
   if (extname && mimetype) {
     return cb(null, true);
   } else {
-    cb(new Error('Only valid image files (JPEG, PNG, WebP, GIF, SVG) are permitted.'));
+    const err = new Error('Only valid image files (JPEG, PNG, WebP, GIF, SVG) are permitted.');
+    err.status = 400;
+    cb(err);
   }
 };
 

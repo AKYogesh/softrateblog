@@ -16,14 +16,14 @@ router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    if (!email || !password) {
+    if (!email || !password || typeof email !== 'string' || typeof password !== 'string') {
       return res.status(400).json({
         success: false,
-        message: 'Please provide both email and password.'
+        message: 'Please provide both a valid email and password.'
       });
     }
 
-    const user = await User.findOne({ email }).select('+password');
+    const user = await User.findOne({ email: email.trim().toLowerCase() }).select('+password');
     if (!user || !(await user.comparePassword(password))) {
       return res.status(401).json({
         success: false,
@@ -58,8 +58,7 @@ router.post('/login', async (req, res) => {
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Server error during authentication.',
-      error: error.message
+      message: 'Server error during authentication.'
     });
   }
 });
